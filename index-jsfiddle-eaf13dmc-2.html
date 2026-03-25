@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>js assignement 3</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <h1>JS Assignment 3 Output</h1>
+
+<p id="q1"></p>
+<p id="q2"></p>
+<p id="q3"></p>
+<p id="q4"></p>
+<p id="q5"></p>
+<p id="q6"></p>
+<p id="q7"></p>
+<p id="q8"></p>
+<p id="q9"></p>
+<p id="q10"></p>
+<p id="q11"></p>
+
+  <script>
+    // Q1 Remove states starting with vowels
+let states = ["Andhra Pradesh", "Bihar", "Odisha", "Kerala", "Uttar Pradesh"];
+let filteredStates = states.filter(state => 
+  !["A","E","I","O","U"].includes(state[0].toUpperCase())
+);
+document.getElementById("q1").innerText = "Q1: " + filteredStates.join(", ");
+
+
+// Q2 Reverse sentence
+let str = 'I love my India';
+let reversed = str.split(" ").reverse().join(" ");
+document.getElementById("q2").innerText = "Q2: " + reversed;
+
+
+// Q3 INDIA → INDONESIA using splice
+let string = "INDIA".split("");
+string.splice(3, 0, "O","N","E","S");
+document.getElementById("q3").innerText = "Q3: " + string.join("");
+
+
+// Q4 Count vowels & consonants
+let text = "This is a simple string example";
+let vowels = "aeiouAEIOU";
+let vCount = 0, cCount = 0;
+
+for (let char of text) {
+  if (/[a-zA-Z]/.test(char)) {
+    if (vowels.includes(char)) vCount++;
+    else cCount++;
+  }
+}
+document.getElementById("q4").innerText = `Q4: Vowels=${vCount}, Consonants=${cCount}`;
+
+
+// Q5 Replace word
+function correctfn(string, wrong, correct) {
+  return string.replace(wrong, correct);
+}
+document.getElementById("q5").innerText =
+  "Q5: " + correctfn("I has a pen", "has", "have");
+
+
+// Q6 Filter numbers > 5
+let inputArr = [1,2,3,9,10,7,5,4,3];
+let result6 = inputArr.filter(num => num > 5);
+document.getElementById("q6").innerText = "Q6: " + result6;
+
+
+// Q7 Average using map & reduce
+const students = [
+  { name: "Ram", scores: [80, 70, 60] },
+  { name: "Mohan", scores: [80, 70, 90] },
+  { name: "Sai", scores: [60, 70, 80] },
+  { name: "Hemang", scores: [90, 90, 80, 80] }
+];
+
+let averages = students.map(s => ({
+  name: s.name,
+  average: s.scores.reduce((a,b)=>a+b,0)/s.scores.length
+}));
+
+document.getElementById("q7").innerText = "Q7: " + JSON.stringify(averages);
+
+
+// Q8 Repeated digit sum
+function singleDigit(num) {
+  while (num > 9) {
+    num = num.toString().split("").reduce((a,b)=>a+Number(b),0);
+  }
+  return num;
+}
+document.getElementById("q8").innerText = "Q8: " + singleDigit(456);
+
+
+// Q9 Word count
+function countWords(str) {
+  return str.trim().split(/\s+/).length;
+}
+document.getElementById("q9").innerText =
+  "Q9: " + countWords("This is a sample paragraph with words");
+
+
+// Q10 Reverse string
+function reverseStr(str) {
+  return str.split("").reverse().join("");
+}
+document.getElementById("q10").innerText =
+  "Q10: " + reverseStr("Hello");
+
+
+// Q11 Student average object
+let studentsObj = {
+  student1: {subject1:44,subject2:56,subject3:87,subject4:97,subject5:37},
+  student2: {subject1:44,subject2:56,subject3:87,subject4:97,subject5:37},
+  student3: {subject1:44,subject2:56,subject3:87,subject4:97,subject5:37}
+};
+
+let result11 = {};
+
+for (let key in studentsObj) {
+  let scores = Object.values(studentsObj[key]);
+  let avg = scores.reduce((a,b)=>a+b,0)/scores.length;
+  result11[key] = { average: avg };
+}
+
+document.getElementById("q11").innerText =
+  "Q11: " + JSON.stringify(result11);
+  </script>
+</body>
+</html>

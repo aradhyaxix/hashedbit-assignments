@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS Assignment Interactive</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <h1>JS Assignment 2 Output</h1>
+
+<h3>1. Even Numbers</h3>
+<p id="even"></p>
+
+<h3>2. Calculator</h3>
+<p id="calc"></p>
+
+<h3>3. Tax</h3>
+<p id="tax"></p>
+
+<h3>4. Sum of Product</h3>
+<p id="product"></p>
+
+  <script>
+    // Q1 Even Numbers
+let evenOutput = "";
+for (let i = 1; i <= 100; i++) {
+    if (i % 2 === 0) {
+        evenOutput += i + " ";
+    }
+}
+document.getElementById("even").innerText = evenOutput;
+
+
+// Q2 Calculator
+function calculator(a, b, operation) {
+    switch (operation) {
+        case "add":
+            return a + b;
+
+        case "subtract":
+            return a - b;
+
+        case "multiply":
+            return a * b;
+
+        case "divide":
+            return b === 0 ? "Cannot divide by zero" : a / b;
+
+        default:
+            return "Invalid operation";
+    }
+}
+
+document.getElementById("calc").innerText =
+    "10 + 5 = " + calculator(10, 5, "add");
+
+
+// Q3 Tax
+function findTax(salary) {
+    let taxRate;
+
+    switch (true) {
+        case (salary > 0 && salary <= 500000):
+            taxRate = 0;
+            break;
+
+        case (salary <= 1000000):
+            taxRate = 0.10;
+            break;
+
+        case (salary <= 1500000):
+            taxRate = 0.20;
+            break;
+
+        case (salary > 1500000):
+            taxRate = 0.30;
+            break;
+
+        default:
+            return "Invalid salary";
+    }
+
+    return salary * taxRate;
+}
+
+document.getElementById("tax").innerText =
+    "Tax on 800000 = " + findTax(800000);
+
+
+// Q4 Sum of Product
+function sumOfProducts(n1, n2) {
+    let str1 = n1.toString().padStart(2, '0');
+    let str2 = n2.toString().padStart(2, '0');
+
+    let sum = 0;
+
+    for (let i = 0; i < str2.length; i++) {
+        sum += Number(str1[str1.length - 1 - i]) *
+               Number(str2[str2.length - 1 - i]);
+    }
+
+    return sum;
+}
+
+document.getElementById("product").innerText =
+    "Result (6,34) = " + sumOfProducts(6, 34);
+  </script>
+</body>
+</html>

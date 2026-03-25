@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore various JavaScript features like function scope, arrays, object-oriented programming, and more through this code snippet.</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <h2>JS Practice Output</h2>
+<div id="output"></div>
+
+  <script>
+    let out = document.getElementById("output");
+
+// Q1
+function scopeExample() {
+    var a = 10;
+    let b = 20;
+    const c = 30;
+    return a + " " + b + " " + c;
+}
+out.innerHTML += "<p>1. Scope Example: " + scopeExample() + "</p>";
+
+// Q2
+let fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes"];
+function getSecondFruit() {
+    return fruits[1];
+}
+out.innerHTML += "<p>2. Second Fruit: " + getSecondFruit() + "</p>";
+
+// Q3
+function modifyArray(arr) {
+    arr.push("New Element");
+    arr.pop();
+    return arr;
+}
+out.innerHTML += "<p>3. Modified Array: " + modifyArray([1,2,3]) + "</p>";
+
+// Q4
+function squareNumbers(arr) {
+    return arr.map(num => num * num);
+}
+out.innerHTML += "<p>4. Squares: " + squareNumbers([1,2,3,4]) + "</p>";
+
+// Q5
+function getOddNumbers(arr) {
+    return arr.filter(num => num % 2 !== 0);
+}
+out.innerHTML += "<p>5. Odd Numbers: " + getOddNumbers([1,2,3,4,5]) + "</p>";
+
+// Q6
+let person = {
+    name: "Aradhya",
+    age: 20,
+    occupation: "Student"
+};
+
+function greet() {
+    return "Hello, my name is " + person.name +
+           ", I am " + person.age +
+           " years old and I am a " + person.occupation;
+}
+out.innerHTML += "<p>6. Greeting: " + greet() + "</p>";
+
+// Q7
+function getArea(rect) {
+    return rect.width * rect.height;
+}
+out.innerHTML += "<p>7. Area: " + getArea({width:5, height:10}) + "</p>";
+
+// Q8
+function getKeys(obj) {
+    return Object.keys(obj);
+}
+out.innerHTML += "<p>8. Keys: " + getKeys({a:1, b:2, c:3}) + "</p>";
+
+// Q9
+function mergeObjects(obj1, obj2) {
+    return Object.assign({}, obj1, obj2);
+}
+out.innerHTML += "<p>9. Merged: " + JSON.stringify(mergeObjects({a:1}, {b:2})) + "</p>";
+
+// Q10
+function sumArray(arr) {
+    return arr.reduce((sum, num) => sum + num, 0);
+}
+out.innerHTML += "<p>10. Sum: " + sumArray([1,2,3,4,5]) + "</p>";
+  </script>
+</body>
+</html>
